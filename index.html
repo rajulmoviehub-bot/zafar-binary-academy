@@ -88,7 +88,24 @@ footer .brand{margin-bottom:10px}
 @media(max-width:700px){header{align-items:center;flex-direction:column;padding:14px 4%}nav{justify-content:center;gap:9px 14px}nav a{font-size:13px}.hero{padding:76px 18px}.card{padding:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-\n.pay-logo{display:inline-flex;align-items:center;justify-content:center;min-width:112px;padding:7px 12px;border-radius:8px;background:#fff;font-weight:900;letter-spacing:.2px;line-height:1.2}.remitly-logo{color:#16834a;font-size:23px}.mpesa-logo{color:#168b43;font-size:22px}.airtel-logo{color:#e31e35;font-size:27px;font-style:italic;letter-spacing:-1.5px}\n</style>
+\n.pay-logo{display:inline-flex;align-items:center;justify-content:center;min-width:112px;padding:7px 12px;border-radius:8px;background:#fff;font-weight:900;letter-spacing:.2px;line-height:1.2}.remitly-logo{color:#16834a;font-size:23px}.mpesa-logo{color:#168b43;font-size:22px}.airtel-logo{color:#e31e35;font-size:27px;font-style:italic;letter-spacing:-1.5px}\n
+/* ZBA professional WhatsApp live-support launcher */
+#zba-live-chat{position:fixed;right:18px;bottom:18px;z-index:9998;font-family:inherit}
+#zba-chat-toggle{display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:13px 18px;background:#176b45;color:#fff;font-weight:800;box-shadow:0 10px 30px #0008;cursor:pointer}
+#zba-chat-toggle .zba-chat-dot{width:9px;height:9px;border-radius:50%;background:#72f0a8;box-shadow:0 0 0 4px #72f0a833}
+#zba-chat-panel{display:none;width:min(340px,calc(100vw - 36px));margin-bottom:12px;background:#101722;border:1px solid #3a4657;border-radius:16px;overflow:hidden;box-shadow:0 18px 55px #000b;color:#f5f6f8}
+#zba-chat-panel.open{display:block}
+#zba-chat-head{padding:17px;background:linear-gradient(120deg,#172638,#101722);border-bottom:1px solid #344253}
+#zba-chat-head strong{display:block;color:#e6ca84;font-size:15px}
+#zba-chat-head span{font-size:12px;color:#c1cbd8}
+#zba-chat-body{padding:16px}
+#zba-chat-body p{margin:0 0 12px;font-size:13px;color:#dce3ec}
+#zba-chat-message{width:100%;min-height:82px;resize:vertical;margin:0 0 10px;padding:12px;background:#080e16!important;color:#fff;border:1px solid #3a4657!important;border-radius:9px!important}
+#zba-chat-send{width:100%;border:0;border-radius:9px;padding:12px;background:#d7b66b;color:#111;font-weight:900;cursor:pointer}
+#zba-chat-note{display:block;margin-top:9px;color:#9eacbd;font-size:11px}
+@media(max-width:480px){#zba-live-chat{right:12px;bottom:12px}#zba-chat-toggle{padding:12px 15px}}
+
+</style>
 </head>
 <body>
 <header><div class="brand">ZAFAR BINARY ACADEMY</div><nav>
@@ -505,4 +522,24 @@ footer .brand{margin-bottom:10px}
 
 
 
+
+<div id="zba-live-chat" aria-label="Academy live support">
+  <div id="zba-chat-panel" role="dialog" aria-label="Chat with academy support" aria-hidden="true">
+    <div id="zba-chat-head"><strong>ZAFAR BINARY ACADEMY</strong><span>Student support · WhatsApp</span></div>
+    <div id="zba-chat-body">
+      <p>Hello! How can our academy support team help you today?</p>
+      <textarea id="zba-chat-message" maxlength="1000" aria-label="Your message" placeholder="Type your question here..."></textarea>
+      <button id="zba-chat-send" type="button">Continue to WhatsApp</button>
+      <span id="zba-chat-note">You’ll continue in WhatsApp. Replies depend on staff availability.</span>
+    </div>
+  </div>
+  <button id="zba-chat-toggle" type="button" aria-expanded="false" aria-controls="zba-chat-panel"><span class="zba-chat-dot"></span> Live Support</button>
+</div>
+
+<script>
+(()=>{const toggle=document.getElementById("zba-chat-toggle"),panel=document.getElementById("zba-chat-panel"),field=document.getElementById("zba-chat-message"),send=document.getElementById("zba-chat-send");if(!toggle||!panel||!field||!send)return;
+toggle.addEventListener("click",()=>{const open=!panel.classList.contains("open");panel.classList.toggle("open",open);panel.setAttribute("aria-hidden",String(!open));toggle.setAttribute("aria-expanded",String(open));if(open)field.focus();});
+send.addEventListener("click",()=>{const message=field.value.trim()||"Hello ZAFAR BINARY ACADEMY, I need assistance with your courses and registration.";const url="https://wa.me/254714480604?text="+encodeURIComponent(message);window.open(url,"_blank","noopener,noreferrer");});
+})();
+</script>
 </body></html>
