@@ -745,8 +745,9 @@
     document.getElementById("studentDashboard").style.display = "none";
     if(activeStudentUserId){try{const held=JSON.parse(localStorage.getItem(studentSessionKey)||"null");if(held?.token===studentTabToken)localStorage.removeItem(studentSessionKey);}catch(_){}}
     activeStudentUserId="";
-    document.getElementById("feesPaymentFormWrap").style.display = "none";
-    document.getElementById("feesPaymentLocked").style.display = "block";
+    // Public payment instructions remain visible even when a student is signed out.
+    document.getElementById("feesPaymentFormWrap").style.display = "block";
+    document.getElementById("feesPaymentLocked").style.display = "none";
 
   });
 
@@ -788,8 +789,9 @@
       }
       if (!application) {
         const locked = document.getElementById("feesPaymentLocked");
-        if (locked) locked.style.display = "block";
-        updateAuthPanel(true, "You are signed in, but no course application was found. Contact academy support for help.");
+        if (locked) locked.style.display = "none";
+        document.getElementById("feesPaymentFormWrap").style.display = "block";
+        updateAuthPanel(true, "You are signed in, but no course application was found. You can still view payment methods; submit your course application to complete enrolment.");
         return;
       }
       document.getElementById("feesPaymentLocked").style.display = "none";
