@@ -523,23 +523,64 @@ footer .brand{margin-bottom:10px}
 
 
 
-<div id="zba-live-chat" aria-label="Academy live support">
-  <div id="zba-chat-panel" role="dialog" aria-label="Chat with academy support" aria-hidden="true">
-    <div id="zba-chat-head"><strong>ZAFAR BINARY ACADEMY</strong><span>Student support · WhatsApp</span></div>
-    <div id="zba-chat-body">
-      <p>Hello! How can our academy support team help you today?</p>
-      <textarea id="zba-chat-message" maxlength="1000" aria-label="Your message" placeholder="Type your question here..."></textarea>
-      <button id="zba-chat-send" type="button">Continue to WhatsApp</button>
-      <span id="zba-chat-note">You’ll continue in WhatsApp. Replies depend on staff availability.</span>
-    </div>
-  </div>
-  <button id="zba-chat-toggle" type="button" aria-expanded="false" aria-controls="zba-chat-panel"><span class="zba-chat-dot"></span> Live Support</button>
-</div>
 
+<style>
+#zba-chat-panel{width:min(360px,calc(100vw - 28px));}
+#zba-chat-messages{height:260px;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:9px;background:#0b111a}
+.zba-bubble{max-width:88%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45;white-space:pre-wrap}
+.zba-bot{align-self:flex-start;background:#202b3a;color:#f4f6fa;border-bottom-left-radius:3px}
+.zba-user{align-self:flex-end;background:#b99550;color:#111;border-bottom-right-radius:3px}
+#zba-quick{display:flex;gap:6px;flex-wrap:wrap;padding:10px 13px;background:#101722}
+#zba-quick button{font-size:11px;padding:7px 9px;border-radius:20px;background:#1b2735;color:#e8d39f;border:1px solid #66532e;cursor:pointer}
+#zba-chat-compose{display:flex;gap:7px;padding:10px 13px}
+#zba-chat-message{min-height:42px;height:42px;resize:none;margin:0;flex:1}
+#zba-chat-send{padding:0 13px}
+</style>
+<div id="zba-live-chat" aria-label="Automated academy support">
+ <div id="zba-chat-panel" role="dialog" aria-label="Automated chat assistant" aria-hidden="true">
+  <div id="zba-chat-head"><strong>ZAFAR BINARY ACADEMY</strong><span>Automated student assistant · Available anytime</span></div>
+  <div id="zba-chat-messages" aria-live="polite"><div class="zba-bubble zba-bot">Hello! 👋 Welcome to ZAFAR BINARY ACADEMY. I'm the automated assistant. What would you like to know?</div></div>
+  <div id="zba-quick">
+   <button type="button" data-question="courses">Courses</button><button type="button" data-question="fees">Fees</button><button type="button" data-question="classes">Class schedule</button><button type="button" data-question="register">How to register</button><button type="button" data-question="simulator">Practice simulator</button><button type="button" data-question="certificate">Certificates</button>
+  </div>
+  <div id="zba-chat-compose"><textarea id="zba-chat-message" maxlength="500" aria-label="Type your message" placeholder="Type your question..."></textarea><button id="zba-chat-send" type="button">Send</button></div>
+  <div style="padding:0 13px 13px"><button id="zba-chat-human" type="button" style="width:100%;padding:10px;border-radius:8px;background:#176b45;color:#fff;border:0;font-weight:800">Talk to support on WhatsApp</button><span id="zba-chat-note">Automated answers cover common questions. For personal account or payment help, contact support.</span></div>
+ </div>
+ <button id="zba-chat-toggle" type="button" aria-expanded="false" aria-controls="zba-chat-panel"><span class="zba-chat-dot"></span> Ask Academy</button>
+</div>
 <script>
-(()=>{const toggle=document.getElementById("zba-chat-toggle"),panel=document.getElementById("zba-chat-panel"),field=document.getElementById("zba-chat-message"),send=document.getElementById("zba-chat-send");if(!toggle||!panel||!field||!send)return;
-toggle.addEventListener("click",()=>{const open=!panel.classList.contains("open");panel.classList.toggle("open",open);panel.setAttribute("aria-hidden",String(!open));toggle.setAttribute("aria-expanded",String(open));if(open)field.focus();});
-send.addEventListener("click",()=>{const message=field.value.trim()||"Hello ZAFAR BINARY ACADEMY, I need assistance with your courses and registration.";const url="https://wa.me/254714480604?text="+encodeURIComponent(message);window.open(url,"_blank","noopener,noreferrer");});
+(()=> {
+ const toggle=document.getElementById("zba-chat-toggle"),panel=document.getElementById("zba-chat-panel"),messages=document.getElementById("zba-chat-messages"),field=document.getElementById("zba-chat-message"),send=document.getElementById("zba-chat-send");
+ if(!toggle||!panel||!messages||!field||!send)return;
+ const answers={
+ courses:"Our programme covers binary foundations, Rise/Fall concepts, Even/Odd and digit contracts, charts and candlesticks, risk management, trading psychology, strategies and virtual-funds practice.",
+ fees:"The listed course fees are $76.94 for the first 20 founding students and $115.41 for standard membership. Please check the Fees section on the website for current availability and payment instructions. Payments are verified manually by the academy.",
+ classes:"Online classes are scheduled Monday, Wednesday, Friday and Sunday, 8:00 PM–10:00 PM East Africa Time (Nairobi). Check your student dashboard for current class access details.",
+ register:"To apply, open the Register section on this website, complete the student registration form and submit your application. Use your own correct contact details.",
+ simulator:"The practice simulator uses virtual funds only. It is for educational practice and is not connected to a broker or real-money trading.",
+ certificate:"Students who successfully complete the academy programme and assessment may receive an academy-issued certificate. It is not an externally accredited qualification.",
+ risk:"Binary trading involves substantial risk. Our lessons are educational, and we do not promise profits or financial returns.",
+ contact:"You can reach academy support on WhatsApp using the Talk to support button below."
+ };
+ function add(text,who){const el=document.createElement("div");el.className="zba-bubble "+(who==="user"?"zba-user":"zba-bot");el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
+ function answer(q){
+  const s=q.toLowerCase();
+  if(/course|learn|teach|lesson|study/.test(s))return answers.courses;
+  if(/fee|price|cost|pay|payment|founding/.test(s))return answers.fees;
+  if(/class|time|schedule|zoom|when/.test(s))return answers.classes;
+  if(/register|sign.?up|apply|account|join/.test(s))return answers.register;
+  if(/simulat|practice|virtual|demo/.test(s))return answers.simulator;
+  if(/certificate|graduate|qualification/.test(s))return answers.certificate;
+  if(/risk|profit|guarantee|earn|money/.test(s))return answers.risk;
+  if(/contact|human|person|support|agent|staff/.test(s))return answers.contact;
+  return "Thanks for your question. I don't have an automated answer for that yet. Please use the Talk to support on WhatsApp button and the academy team can assist.";
+ }
+ function ask(q){const clean=q.trim();if(!clean)return;add(clean,"user");field.value="";window.setTimeout(()=>add(answer(clean),"bot"),250);}
+ toggle.addEventListener("click",()=>{const open=!panel.classList.contains("open");panel.classList.toggle("open",open);panel.setAttribute("aria-hidden",String(!open));toggle.setAttribute("aria-expanded",String(open));if(open)field.focus();});
+ send.addEventListener("click",()=>ask(field.value));
+ field.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask(field.value);}});
+ panel.querySelectorAll("[data-question]").forEach(b=>b.addEventListener("click",()=>ask(b.textContent)));
+ document.getElementById("zba-chat-human").addEventListener("click",()=>{const msg="Hello ZAFAR BINARY ACADEMY, I need help from a support representative.";window.open("https://wa.me/254714480604?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");});
 })();
 </script>
 </body></html>
