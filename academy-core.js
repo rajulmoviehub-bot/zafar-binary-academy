@@ -599,33 +599,7 @@
     } catch(err) { show("certificateMessage",err.message||"Could not issue certificate."); }
     finally {button.disabled=false;button.textContent="ISSUE CERTIFICATE";}
   });
-  document.getElementById("studentMpesaForm")?.addEventListener("submit", async event => {
-    event.preventDefault();
-    const form=event.currentTarget;
-    const button=form.querySelector('button[type="submit"]');
-    const message=document.getElementById("studentMpesaMessage");
-    button.disabled=true; button.textContent="SENDING REQUEST...";
-    message.textContent="Connecting securely to Tuma M-Pesa...";
-    try {
-      const {data:sessionData,error:sessionError}=await client.auth.getSession();
-      if(sessionError) throw sessionError;
-      const accessToken=sessionData.session?.access_token;
-      if(!accessToken) throw new Error("Your login session has expired. Please log in again.");
-      const phone=document.getElementById("studentMpesaPhone").value.trim();
-      const response=await fetch("/api/tuma/stkpush",{
-        method:"POST",
-        headers:{"Content-Type":"application/json","Authorization":"Bearer "+accessToken},
-        body:JSON.stringify({phone})
-      });
-      const result=await response.json().catch(()=>({}));
-      if(!response.ok) throw new Error(result.error||"M-Pesa could not start the payment.");
-      message.textContent="Payment request sent for approximately $"+Number(result.amount_usd).toFixed(2)+". Check "+phone+" and follow the payment prompt. Your account remains pending until the academy verifies the receipt.";
-    } catch(err) {
-      message.textContent=err.message||"Could not start payment. Please try again.";
-    } finally {
-      button.disabled=false; button.textContent="PAY COURSE FEE WITH TUMA M-PESA";
-    }
-  });
+  // Student payments are manual: students choose a listed method and send proof to support.
 
   document.getElementById("adminTumaTestForm")?.addEventListener("submit", async event => {
     event.preventDefault();
@@ -712,14 +686,14 @@
           const studentCountry=application.country||meta.country||"";
           document.getElementById("studentCountry").textContent=studentCountry||"Not provided";
           if(window.zbaSetStudentCountry) window.zbaSetStudentCountry(studentCountry);
-          const mpesaAllowed=studentCountry==="Kenya";
-          document.getElementById("feesPaymentFormWrap").style.display=mpesaAllowed?"block":"none";
+          const mpesaAllowed=true;
+          document.getElementById("feesPaymentFormWrap").style.display="block";
           const eligible=application.payment_status==="paid" && application.application_status==="approved";
           if(eligible) await loadStudentAcademicRecords(user); else { const academicPanel=document.getElementById("studentAcademicRecords"); if(academicPanel){academicPanel.style.display="block";academicPanel.textContent="Attendance and learning progress become visible after your application is approved and payment is verified.";} }
           document.getElementById("studentNextStep").textContent=eligible
             ? "Your enrolment is approved. Your private class details are shown below."
             : application.payment_status==="paid" ? "Your payment is recorded. Await application approval."
-            : mpesaAllowed ? "Open the Fees section to request your course payment with M-Pesa."
+            : mpesaAllowed ? "Open the Fees section to choose Remitly, M-PESA or Airtel Money, then send your payment proof to academy support."
             : "International checkout is not active for "+(studentCountry||"your country")+" yet. Please wait for an official payment option; do not send money unofficially.";
           if(eligible) {
             const {data:settings,error:settingsError}=await client.from("academy_class_settings").select("*").eq("id",true).maybeSingle();
@@ -830,13 +804,13 @@
       const studentCountry=application.country||user.user_metadata?.country||"";
       document.getElementById("studentCountry").textContent=studentCountry||"Not provided";
       if(window.zbaSetStudentCountry) window.zbaSetStudentCountry(studentCountry);
-      const mpesaAllowed=studentCountry==="Kenya";
-      document.getElementById("feesPaymentFormWrap").style.display=mpesaAllowed?"block":"none";
+      const mpesaAllowed=true;
+      document.getElementById("feesPaymentFormWrap").style.display="block";
       document.getElementById("studentNextStep").textContent =
         application.payment_status === "paid"
           ? "Your payment is recorded. Await academy approval if your application is still pending."
           : mpesaAllowed
-            ? "Return to the Fees section to request your course payment with M-Pesa."
+            ? "Return to the Fees section to choose Remitly, M-PESA or Airtel Money, then send your payment proof to academy support."
             : "International checkout is not active for "+(studentCountry||"your country")+" yet. Please wait for an official payment option; do not send money unofficially.";
       const eligibleForLearning=application.application_status==="approved" && application.payment_status==="paid";
       const academicPanel=document.getElementById("studentAcademicRecords");
