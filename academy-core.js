@@ -712,7 +712,7 @@
         } else {
           document.getElementById("feesPaymentLocked").style.display="block";
           document.getElementById("feesPaymentFormWrap").style.display="none";
-          document.getElementById("feesPaymentLocked").innerHTML='<p>Your login is active, but we could not find a course application for this account. Please contact academy support at <a href="mailto:rajulmoviehub@gmail.com">rajulmoviehub@gmail.com</a> so the application can be checked. Payment stays locked until the application is found.</p><a class="btn outline" href="#register" style="display:inline-block;margin-top:10px">RETURN TO REGISTRATION</a>';
+          document.getElementById("feesPaymentLocked").innerHTML='<p>Your login is active, but we could not find a course application for this account. Please contact academy support at <a href="mailto:zarafacademy@gmail.com">zarafacademy@gmail.com</a> so the application can be checked. Payment stays locked until the application is found.</p><a class="btn outline" href="#register" style="display:inline-block;margin-top:10px">RETURN TO REGISTRATION</a>';
           show("loginMessage","You are signed in, but no course application was found. Payment has not been enabled.");
         }
       }
